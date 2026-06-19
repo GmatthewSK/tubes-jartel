@@ -1,0 +1,57 @@
+services:
+
+  dashboard:
+    image: nginx:latest
+    container_name: dashboard
+    ports:
+      - "8080:80"
+    volumes:
+      - ./dashboard:/usr/share/nginx/html
+
+  web1:
+    build: .
+    container_name: web1
+    environment:
+      - SERVER_NAME=WEB-1
+
+  web2:
+    build: .
+    container_name: web2
+    environment:
+      - SERVER_NAME=WEB-2
+
+  web3:
+    build: .
+    container_name: web3
+    environment:
+      - SERVER_NAME=WEB-3
+
+  web4:
+    build: .
+    container_name: web4
+    environment:
+      - SERVER_NAME=WEB-4
+
+  web5:
+    build: .
+    container_name: web5
+    environment:
+      - SERVER_NAME=WEB-5
+
+  haproxy_rr:
+    image: haproxy:latest
+    container_name: haproxy_rr
+    ports:
+      - "8081:80"
+      - "8401:8401"
+    volumes:
+      - ./haproxy_rr.cfg:/usr/local/etc/haproxy/haproxy.cfg
+
+  haproxy_lc:
+    image: haproxy:latest
+    container_name: haproxy_lc
+    ports:
+      - "8082:80"
+      - "8402:8402"
+    volumes:
+      - ./haproxy_lc.cfg:/usr/local/etc/haproxy/haproxy.cfg

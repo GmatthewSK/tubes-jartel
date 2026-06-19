@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard Load Balancing</title>
+
+    <link rel="stylesheet" href="static/style.css">
+</head>
+
+<body>
+
+<header>
+    <h1>Dashboard Simulasi Load Balancing</h1>
+    <p>Perbandingan Algoritma Round Robin dan Least Connection Menggunakan HAProxy</p>
+</header>
+
+<div class="container">
+    <div class="grid">
+        <div class="card">
+            <h2>Simulasi Round Robin</h2>
+            <p>
+                Algoritma Round Robin membagi request secara bergiliran
+                ke seluruh backend server tanpa memperhatikan beban
+                ataupun jumlah koneksi aktif.
+            </p>
+
+            <button class="btn rr" onclick="openRR()">
+                Buka Round Robin + Simulasi
+            </button>
+            <pre id="rr-result"></pre>
+        </div>
+
+        <div class="card">
+            <h2>Least Connection</h2>
+
+            <p>
+                Algoritma Least Connection mengarahkan request ke server
+                yang memiliki jumlah koneksi aktif paling sedikit.
+            </p>
+
+            <button class="btn lc" onclick="openLC()">
+                Buka Least Connection + Simulasi
+            </button>
+
+            <pre id="lc-result"></pre>
+        </div>
+
+        <div class="card">
+            <h2>HAProxy Stats RR</h2>
+
+            <p>
+                Monitoring distribusi trafik, jumlah session,
+                throughput dan status backend pada algoritma
+                Round Robin.
+            </p>
+
+            <a class="btn stats" href="http://localhost:8401/stats" target="_blank">
+                Buka Monitoring
+            </a>
+        </div>
+
+        <div class="card">
+            <h2>HAProxy Stats LC</h2>
+
+            <p>
+                Monitoring distribusi trafik, jumlah session,
+                throughput dan status backend pada algoritma
+                Least Connection.
+            </p>
+
+            <a class="btn stats" href="http://localhost:8402/stats" target="_blank">
+                Buka Monitoring
+            </a>
+        </div>
+    </div>
+    
+    <br>
+
+    <div class="grid">
+
+        <div class="card">
+            <h2>WEB1</h2>
+
+            <button onclick="startWeb('web1')">
+                Start
+            </button>
+
+            <button onclick="stopWeb('web1')">
+                Stop
+            </button>
+
+            <p id="status-web1" class="online">
+                ONLINE
+            </p>
+        </div>
+
+                <div class="card">
+            <h2>WEB2</h2>
+
+            <button onclick="startWeb('web2')">
+                Start
+            </button>
+
+            <button onclick="stopWeb('web2')">
+                Stop
+            </button>
+
+            <p id="status-web2" class="online">
+                ONLINE
+            </p>
+        </div>
+
+                <div class="card">
+            <h2>WEB3</h2>
+
+            <button onclick="startWeb('web3')">
+                Start
+            </button>
+
+            <button onclick="stopWeb('web3')">
+                Stop
+            </button>
+
+            <p id="status-web3" class="online">
+                ONLINE
+            </p>
+        </div>
+
+                <div class="card">
+            <h2>WEB4</h2>
+
+            <button onclick="startWeb('web4')">
+                Start
+            </button>
+
+            <button onclick="stopWeb('web4')">
+                Stop
+            </button>
+
+            <p id="status-web4" class="online">
+                ONLINE
+            </p>
+        </div>
+                <div class="card">
+            <h2>WEB5</h2>
+
+            <button onclick="startWeb('web5')">
+                Start
+            </button>
+
+            <button onclick="stopWeb('web5')">
+                Stop
+            </button>
+            <p id="status-web5" class="online">
+                ONLINE
+            </p>
+        </div>
+
+    </div>
+
+    <div class="footer">
+        <h3>Backend Server</h3>
+        <p>WEB1 • WEB2 • WEB3 • WEB4 • WEB5</p>
+        <br>
+        <p>HAProxy Load Balancing Simulation Dashboard</p>
+    </div>
+</div>
+
+<script src="static/script.js"></script>
+
+</body>
+</html>
